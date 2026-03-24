@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRESSLESS</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="content">
+        <div class="header">
+          <div class="left-header">
+            <div class="icon-header">
+              <span class="material-symbols-outlined" style="font-size:30px;"><a href="index.html">home</a></span>
+            </div>
+            <p><a href="index.html">To Relieve Stress</a></p>
+          </div>
+          <div class="right-header">
+            <div class="right-item"><a href="About.html">About</a></div>
+          </div>
+        </div>
+    <div class="qcontainer">
+      <div class="title">壓力指數測量表</div>
+      <div class="explain">預防勝於治療，心理健康促進計劃的第一步就是了解現況。
+        因此，可利用本表進行壓力評估，評估現在的壓力狀況</div>
+      <form id="stressTestForm" onsubmit="submitForm(event)">
+        <div class="question">
+          <label for="question1">
+            <span>問題 1:</span>
+            <span>您最近是否經常感到緊張，覺得工作總是做不完？</span>
+          </label>
+          <input type="radio" id="question1_yes" name="question1" value="yes" required>
+          <label for="question1_yes">是</label>
+          <input type="radio" id="question1_no" name="question1" value="no" required>
+          <label for="question1_no">否</label>
+        </div>
+      
+        <div class="question">
+          <label for="question2">
+            <span>問題 2:</span>
+            <span>您最近是否老是睡不好，常常失眠或睡眠品質不佳？</span>
+          </label>
+          <input type="radio" id="question2_yes" name="question2" value="yes" required>
+          <label for="question2_yes">是</label>
+          <input type="radio" id="question2_no" name="question2" value="no" required>
+          <label for="question2_no">否</label>
+        </div>
+      
+        <div class="question">
+          <label for="question3">
+            <span>問題 3:</span>
+            <span>您最近是否經常有情緒低落、焦慮、煩躁的情況？</span>
+          </label>
+          <input type="radio" id="question3_yes" name="question3" value="yes" required>
+          <label for="question3_yes">是</label>
+          <input type="radio" id="question3_no" name="question3" value="no" required>
+          <label for="question3_no">否</label>
+        </div>
+
+        <div class="question">
+          <label for="question4">
+            <span>問題 4:</span>
+            <span>您最近是否注意力經常難以集中？</span>
+          </label>
+          <input type="radio" id="question4_yes" name="question4" value="yes" required>
+          <label for="question3_yes">是</label>
+          <input type="radio" id="question4_no" name="question4" value="no" required>
+          <label for="question3_no">否</label>
+        </div>
+      
+        <button type="submit" style="display: block; margin: 0 auto;" class="btn">提交</button>
+      </form>
+      <div id="feedback"></div>
+
+      <script>
+        function submitForm(event) {
+          event.preventDefault();
+      
+          // 获取用户选择的答案
+          const answer1 = document.querySelector('input[name="question1"]:checked').value;
+          const answer2 = document.querySelector('input[name="question2"]:checked').value;
+          const answer3 = document.querySelector('input[name="question3"]:checked').value;
+          const answer4 = document.querySelector('input[name="question4"]:checked').value;
+      
+          // 计算正确答案的数量
+          let correctAnswers = 0;
+          if (answer1 === 'yes') {
+            correctAnswers++;
+          }
+          if (answer2 === 'yes') {
+            correctAnswers++;
+          }
+          if (answer3 === 'yes') {
+            correctAnswers++;
+          }
+          if (answer4 === 'yes') {
+            correctAnswers++;
+          }
+      
+          // 显示反馈
+          const feedbackElement = document.getElementById('feedback');
+          if (correctAnswers === 4 || correctAnswers === 3) {
+            feedbackElement.innerText = '我現在命令你放下手邊的工作，出去放鬆一下';
+          } else if (correctAnswers === 2 || correctAnswers === 1) {
+            feedbackElement.innerText = '加油!把壓力視為一種成長、學習，或變得更堅強的機會';
+          } else {
+            feedbackElement.innerText = '恭喜！看來你每天都在度假，生活沒煩惱';
+          }
+        }
+        
+      </script>
+    </div>
+</body>
+</html>
